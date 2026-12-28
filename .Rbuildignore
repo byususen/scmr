@@ -1,0 +1,10 @@
+^\.github$
+^README\.Rmd$
+^cran-comments\.md$
+^dev$
+^\.gitignore$
+^renv$
+^renv\.lock$
+^roxygen\.log$
+^scmr\.Rproj$
+^\.Rproj\.user$
