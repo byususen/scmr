@@ -1,3 +1,6 @@
+> These scripts belong to earlier simulation studies and use the earlier `fit_scmr()`
+> interface. For the current model, start with `vignette("scmr")`.
+
 # Article simulation guide
 
 The supplied standalone script has been split into reusable package code and

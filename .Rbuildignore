@@ -1,10 +1,10 @@
 ^\.github$
-^README\.Rmd$
-^cran-comments\.md$
-^dev$
 ^\.gitignore$
+^CITATION\.cff$
 ^renv$
 ^renv\.lock$
 ^roxygen\.log$
 ^scmr\.Rproj$
 ^\.Rproj\.user$
+^doc$
+^Meta$

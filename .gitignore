@@ -1,12 +1,13 @@
 .Rhistory
 .RData
 .Rproj.user
-.Rcheck
 *.Rcheck
 *.tar.gz
 .DS_Store
-inst/reproducibility/private_data/
 *.csv
 *.rds
-!inst/reproducibility/*.md
-!inst/reproducibility/*.R
+src/*.o
+src/*.so
+src/*.dll
+/doc/
+/Meta/

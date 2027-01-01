@@ -1,0 +1,139 @@
+---
+title: "Spatially clustered multinomial regression for survey blocks"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Spatially clustered multinomial regression for survey blocks}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+```
+
+A survey visits blocks of sites and records a class at every visit. We want class
+probabilities for blocks that nobody has visited. `scmr` fits a few multinomial
+regressions, called regimes, and assigns every block to one of them. Neighbouring
+blocks tend to share a regime.
+
+## Data
+
+Each row is one observation: one site at one visit.
+
+| Argument | Content |
+|---|---|
+| `x` | numeric predictor matrix |
+| `y` | observed class |
+| `unit_id` | the unit that carries a regime label, here the block |
+| `coords` | two coordinates per row |
+
+```{r data}
+library(scmr)
+d <- simulate_scmr_blocks(n_blocks = 60, n_new = 20, visits = 4, seed = 1)
+train <- d$train
+test <- d$test
+dim(train$x)
+table(train$y)
+```
+
+Distances are Euclidean. Project longitude and latitude before fitting if the
+study region is large or far from the equator.
+
+## Choose the penalty
+
+`scmr_en_tune()` holds out whole blocks, because the aim is prediction at new
+blocks. Random rows would leak information between visits of the same site.
+
+```{r tune}
+tuned <- scmr_en_tune(train$x, train$y, unit_id = train$block, coords = train$coords,
+                      alpha = 0.5, lambda = 0.032 * 2^-(0:5), min_per_class = 3)
+tuned$table
+```
+
+## Choose the number of regimes
+
+```{r select}
+sel <- scmr_en_select(train$x, train$y, train$block, train$coords, G = 1:4,
+                      lambda = tuned$lambda, alpha = 0.5, min_per_class = 3)
+sel$table
+```
+
+PLIC-BIC tends to choose few regimes when panels are short. PLIC-AIC chooses more.
+Look at both, and at the loss on held-out blocks.
+
+## Predict at new blocks
+
+```{r predict}
+fit <- sel$fits$G3
+fit
+p <- predict(fit, test$x, new_unit_id = test$block, new_coords = test$coords)
+head(round(p, 3))
+block_log_loss(p, test$y, test$block)
+```
+
+The weights show how much each regime contributes to a new block.
+
+```{r weights}
+w <- predict(fit, test$x, test$block, test$coords, type = "weights")
+head(unique(round(w, 3)))
+```
+
+Compare with a single regression for all blocks:
+
+```{r global}
+p1 <- predict(sel$fits$G1, test$x)
+block_log_loss(p1, test$y, test$block)
+```
+
+## Labels for blocks or for sites
+
+Pass site identifiers as `unit_id` to give every site its own label. Keep the
+block in `block_id` when tuning, so that whole blocks stay together.
+
+```{r sites}
+site_fit <- scmr_en(train$x, train$y, unit_id = train$site, coords = train$coords, G = 3,
+                    lambda = tuned$lambda, alpha = 0.5, min_units = 45, min_per_class = 3,
+                    k_profile = 12)
+ps <- predict(site_fit, test$x, test$site, test$coords)
+c(block = block_log_loss(p, test$y, test$block), site = block_log_loss(ps, test$y, test$block))
+```
+
+`min_units` counts label-carrying units. Forty-five sites equal five blocks here.
+
+One split says little about which label unit is better. Over 40 simulated data sets
+like this one, with 80 training blocks, block labels had the lower loss on average.
+They won in 32 data sets and lost in 8. Repeat the comparison over several folds
+of your own data.
+
+## Check the result before interpreting it
+
+The algorithm finds a local optimum. Look at the objective of every start and
+refit with other seeds:
+
+```{r check}
+fit$starts
+refit <- scmr_en(train$x, train$y, train$block, train$coords, G = 3, lambda = tuned$lambda,
+                 alpha = 0.5, min_per_class = 3, seed = 99)
+table(first = fit$membership$regime, second = refit$membership$regime)
+```
+
+Regime numbers are arbitrary, so compare the grouping and not the numbers. If the
+grouping changes between seeds, do not read meaning into the boundaries.
+
+```{r map, fig.alt = "Map of the blocks coloured by fitted regime"}
+with(fit$membership, plot(coord1, coord2, col = regime, pch = 19, asp = 1,
+                          main = "Fitted regimes"))
+```
+
+Coefficients are on the original predictor scale and have one row per regime:
+
+```{r coef}
+round(coef(fit)[, "1", 1:6], 2)
+```
+
+## Evaluate on your own data
+
+Use `scmr_block_folds()` for outer folds and repeat the tuning inside every
+training set. Report the loss per block and compare with simpler and more flexible
+predictors. Regimes describe spatial differences in a regression. They do not
+guarantee the most accurate prediction.

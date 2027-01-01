@@ -16,9 +16,10 @@ article_meta <- function(table, meta) {
 }
 
 article_hash <- function(object) {
-  path <- tempfile(fileext = ".rds")
+  # Hash a text form: the binary form of equal objects can differ between platforms and calls.
+  path <- tempfile(fileext = ".txt")
   on.exit(unlink(path))
-  saveRDS(object, path, version = 2)
+  writeLines(deparse(object, control = c("keepNA", "keepInteger", "digits17")), path, useBytes = TRUE)
   unname(tools::md5sum(path))
 }
 

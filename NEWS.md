@@ -1,3 +1,17 @@
+# scmr 0.6.0
+
+- New interface for spatially clustered multinomial regression with elastic-net
+  penalties: `scmr_en()`, `scmr_en_tune()` and `scmr_en_select()`, with
+  `predict()`, `coef()` and `logLik()` methods. Labels can be carried by blocks or
+  by sites. The interaction is estimated by maximum pseudo-likelihood.
+- Compiled solver with convergence checks for any number of classes. It runs on
+  Linux, Windows and macOS.
+- `block_log_loss()` and `simulate_scmr_blocks()`.
+- A vignette and a rewritten README.
+- `glmnet` paths in the earlier interface no longer contain duplicated penalties.
+- Removed scripts that depended on private survey files and workflows that wrote
+  simulation results to the repository.
+
 # scmr 0.5.0
 
 Dynamic spatially clustered multinomial regression (DSCMR-EN).
