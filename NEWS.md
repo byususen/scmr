@@ -11,6 +11,8 @@
 - `glmnet` paths in the earlier interface no longer contain duplicated penalties.
 - Removed scripts that depended on private survey files and workflows that wrote
   simulation results to the repository.
+- The repository now includes the simulation study of the article in `simulation/`. It is
+  not part of the installed package.
 
 # scmr 0.5.0
 

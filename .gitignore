@@ -5,9 +5,14 @@
 *.tar.gz
 .DS_Store
 *.csv
+!/simulation/reference/*.csv
 *.rds
 src/*.o
 src/*.so
 src/*.dll
 /doc/
 /Meta/
+/simulation/runs/
+/simulation/solver.so
+/simulation/solver.dll
+__pycache__/

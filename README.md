@@ -90,9 +90,15 @@ interchangeable.
 - Regimes describe spatial differences in a regression. Compare the predictive loss
   with other methods before relying on the model for prediction alone.
 
+## Simulation study of the article
+
+[`simulation/`](simulation) contains the Python and C++ code of the simulation study, the
+results of every replication and a script that recomputes the tables from them. It is
+separate from the R package. The folder `inst/simulation` holds earlier studies.
+
 ## Data
 
-The package contains no survey data. All examples use simulated data.
+The repository contains no survey data. All examples use simulated data.
 
 ## Cite
 
