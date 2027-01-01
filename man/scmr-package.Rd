@@ -6,11 +6,14 @@
 \alias{scmr-package}
 \title{Spatially Clustered Multinomial Regression}
 \description{
-Global, spatially clustered, and fixed-membership multinomial models with
-unpenalized, ridge, lasso, and elastic-net fitting. See \code{\link[=fit_scmr]{fit_scmr()}} for fitting,
-\code{\link[=scmr_control]{scmr_control()}} for algorithm settings, and \code{\link[=simulate_scmr_data]{simulate_scmr_data()}} for
-synthetic data. The article study is distributed in \verb{simulation/} and
-\verb{scripts/} within the installed package.
+Start with \code{\link[=scmr_en]{scmr_en()}}, which fits the model with elastic-net penalties and
+an estimated spatial interaction. \code{\link[=scmr_en_tune]{scmr_en_tune()}} chooses the penalty,
+\code{\link[=scmr_en_select]{scmr_en_select()}} compares regime counts and \code{\link[=simulate_scmr_blocks]{simulate_scmr_blocks()}}
+generates data to practise on. \code{vignette("scmr")} walks through an analysis.
+}
+\details{
+\code{\link[=fit_scmr]{fit_scmr()}} and the functions around it are the earlier interface. It offers
+unpenalised, ridge and lasso fits, fixed memberships and panel dynamics.
 }
 \seealso{
 Useful links:
@@ -21,17 +24,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Bayu Suseno \email{byususen@users.noreply.github.com}
-
-Authors:
-\itemize{
-  \item Bayu Suseno \email{byususen@users.noreply.github.com}
-}
-
-Other contributors:
-\itemize{
-  \item SCMR study contributors [contributor]
-}
+\strong{Maintainer}: Bayu Suseno \email{byususen@users.noreply.github.com} [copyright holder]
 
 }
 \keyword{internal}

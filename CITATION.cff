@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: "scmr: Spatially Clustered Multinomial Regression"
+version: 0.6.0
+date-released: 2027-01-01
+authors:
+  - family-names: Suseno
+    given-names: Bayu
+    affiliation: IPB University
+license: MIT
+repository-code: https://github.com/byususen/scmr

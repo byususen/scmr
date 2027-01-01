@@ -97,8 +97,7 @@ fit_fixed_lambda_glmnet <- function(x, y, alpha, lambda, class_levels,
   # stop glmnet before the end of a short path, or make it fail while naming a
   # truncated path; a longer path with more warm starts is tried next.
   attempt <- function(n_steps, top) {
-    path <- sort(unique(c(exp(seq(log(lambda * top), log(lambda), length.out = n_steps)), lambda)),
-                 decreasing = TRUE)
+    path <- c(exp(seq(log(lambda * top), log(lambda), length.out = n_steps))[-n_steps], lambda)
     fit <- tryCatch(glmnet::glmnet(
       x = glmnet_design(x), y = y, family = "multinomial", alpha = alpha, lambda = path,
       standardize = standardize, type.multinomial = type_multinomial, maxit = maxit,

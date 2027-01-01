@@ -1,0 +1,5 @@
+bibentry(bibtype = "Manual",
+  title = "scmr: Spatially Clustered Multinomial Regression",
+  author = person("Bayu", "Suseno"), year = "2027",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/byususen/scmr")
